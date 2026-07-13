@@ -1,0 +1,104 @@
+/*
+ * Custom web-desktop build template for meow-run
+ * Design resolution: 1280 x 440  (fitHeight / FIXED_HEIGHT, exactFitScreen = false)
+ *
+ * Goal: keep the game at its exact 1280:440 (=2.909:1) aspect ratio, scale it to
+ * fit the browser window, and center it with letterboxing around the edges.
+ *
+ * With exactFitScreen=false the engine renders inside #GameDiv (SubFrame mode) and
+ * fits the canvas to that element's box. So the ONLY thing that matters for a correct
+ * design-size display is that #GameDiv keeps the 1280:440 aspect ratio. The engine's
+ * fitHeight policy then guarantees the full 440-px design height (and full 1280-px
+ * design width) is visible with no cropping.
+ */
+
+html, body {
+  cursor: default;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Letterbox backdrop: deep dark-gray base with an infinitely tiled "totem"
+     motif built from grayscaled/darkened game assets (cat + obstacle, rotated 45).
+     Solid #1a1a1a is the fallback if the image fails to load. */
+  background-color: #1a1a1a;
+  background-image: url("./totem-bg.png");
+  background-repeat: repeat;
+  background-position: center center;
+  font-family: Helvetica, Verdana, Arial, sans-serif;
+}
+
+body, canvas, div {
+  outline: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -khtml-user-select: none;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+/* Remove spin of input type number */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+canvas {
+  background-color: rgba(0, 0, 0, 0);
+}
+
+/* Full-viewport flex stage that centers the game box */
+#GameStage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * The game box: locked to the design aspect ratio, grown to the largest size
+ * that fits the viewport in BOTH axes, then flex-centered (letterbox). No chrome.
+ *
+ * NOTE: aspect-ratio / width / max-width below are FALLBACK values only. The
+ * `design-res-template` build plugin appends a marked #GameDiv block at the end
+ * of this file on every build, injecting the project's real design resolution.
+ * That later block wins by CSS source order. These defaults only apply if the
+ * plugin is disabled.
+ */
+#GameDiv {
+  position: relative;
+  /* Largest box that fits the viewport in BOTH axes while keeping the design
+     aspect ratio. min() is more reliable than aspect-ratio + max-* here. */
+  width: min(100vw, calc(100vh * (1280 / 440)));
+  height: min(100vh, calc(100vw * (440 / 1280)));
+  margin: 0;
+}
+
+#Cocos3dGameContainer,
+#GameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+:root {
+  --safe-top: env(safe-area-inset-top);
+  --safe-right: env(safe-area-inset-right);
+  --safe-bottom: env(safe-area-inset-bottom);
+  --safe-left: env(safe-area-inset-left);
+}
+
+/* >>> design-res-template (auto-generated, do not edit) >>> */
+/* Design resolution: 1280 x 440 */
+#GameDiv {
+  width: min(100vw, calc(100vh * (1280 / 440)));
+  height: min(100vh, calc(100vw * (440 / 1280)));
+  margin: 0;
+}
+/* <<< design-res-template <<< */
